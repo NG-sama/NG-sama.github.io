@@ -1,14 +1,103 @@
-const toggle = document.getElementById('theme-toggle');
+// Theme switching, and the effect that belongs to each theme.
+// theme.js already picked and applied a theme before first paint.
+
+const { themes, pick, apply, loadFont } = window.SiteTheme;
 const root = document.documentElement;
+const stage = document.getElementById('stage');
+const menu = document.getElementById('theme-menu');
+const choices = menu.querySelectorAll('[data-set-theme]');
 
-function setPressed() {
-  toggle.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'dark');
+// --- Effects. Each one returns a function that removes it. ---
+
+const effects = {
+  async noir(el) {
+    const { mountChrome } = await import('./lib/chrome.js');
+    return mountChrome(el, getComputedStyle(root).getPropertyValue('--bg').trim());
+  },
+  async nomad(el) {
+    const [{ mountGlobe }, land] = await Promise.all([
+      import('./lib/globe.js'),
+      fetch('assets/land.json').then((r) => r.json()),
+    ]);
+    return mountGlobe(el, {
+      land,
+      start: -35,
+      stops: [
+        { lng: 91.74, lat: 26.14, color: '#e08c3f' }, // Guwahati
+        { lng: -73.57, lat: 45.5, color: '#5a8fd9' }, // Montreal
+        { lng: -79.38, lat: 43.65, color: '#c2694f' }, // Toronto
+      ],
+    });
+  },
+};
+
+let stop = null;
+let run = 0;
+
+async function startEffect() {
+  const id = ++run;
+  stop?.();
+  stop = null;
+  stage.replaceChildren();
+  const effect = effects[root.dataset.theme];
+  if (!effect) return;
+  try {
+    const end = await effect(stage);
+    // The visitor changed theme while this one loaded.
+    if (id === run) stop = end;
+    else end();
+  } catch (e) {
+    console.warn('Decoration did not load:', e); // the page works without it
+  }
 }
-setPressed();
 
-toggle.addEventListener('click', () => {
-  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  root.setAttribute('data-theme', next);
-  localStorage.setItem('theme', next);
-  setPressed();
-});
+// --- Switching ---
+
+function markCurrent() {
+  for (const b of choices) b.setAttribute('aria-pressed', b.dataset.setTheme === root.dataset.theme);
+}
+
+let busy = false;
+
+async function switchTo(name) {
+  if (busy || name === root.dataset.theme) return;
+  busy = true;
+  const swap = () => {
+    apply(name);
+    markCurrent();
+    scrollTo(0, 0);
+    startEffect();
+  };
+  try {
+    // Wait for the font, but not for long.
+    await Promise.race([loadFont(name), new Promise((r) => setTimeout(r, 900))]);
+    const { playCurtainsTransition } = await import('./lib/curtains.js');
+    await playCurtainsTransition(themes[name].curtain, swap);
+  } catch {
+    if (root.dataset.theme !== name) swap();
+  } finally {
+    busy = false;
+  }
+}
+
+document.getElementById('theme-shuffle').addEventListener('click', () => switchTo(pick()));
+for (const b of choices) {
+  b.addEventListener('click', () => {
+    menu.hidePopover();
+    switchTo(b.dataset.setTheme);
+  });
+}
+
+// --- Aurora: the light on the glass follows the pointer ---
+
+addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse' || !root.dataset.theme.startsWith('aurora')) return;
+  for (const el of document.querySelectorAll('.hero, .link-card, .project-card')) {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }
+}, { passive: true });
+
+markCurrent();
+startEffect();

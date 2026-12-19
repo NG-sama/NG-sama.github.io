@@ -1,0 +1,131 @@
+/*
+ * Colour Chapters — one flat color per chapter, one typeface, one left edge
+ * (magpie: styles/colour-chapters). The first field is the exact yellow of the
+ * portrait, so the figure stands on the page with no frame.
+ */
+
+html[data-theme="chapters"] {
+  color-scheme: light;
+  --ink: #0a0a0a;
+  --paper: #ffffff;
+  --yellow: #ffff78;
+  --pink: #ffc4ef;
+  --cyan: #a4f6f8;
+  --orange: #f9a21f;
+  --margin: clamp(20px, 4vw, 64px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ui-font: "Schibsted Grotesk", system-ui, sans-serif;
+  --ui-bg: var(--ink);
+  --ui-text: var(--paper);
+  --ui-line: var(--ink);
+  --ui-hover: rgb(255 255 255 / 0.2);
+  background: var(--yellow);
+
+  body {
+    color: var(--ink);
+    font: 400 clamp(1.125rem, 0.6vw + 1rem, 1.3rem)/1.5 var(--ui-font);
+    overflow-x: clip;
+  }
+  ::selection { background: var(--ink); color: var(--paper); }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
+
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    min-height: 100svh;
+    padding: 110px var(--margin) clamp(32px, 6vh, 72px);
+    background: var(--yellow);
+    overflow: hidden;
+  }
+  .avatar {
+    position: absolute;
+    right: 0;
+    bottom: -4px; /* the last rows of the picture are yellow */
+    height: min(92svh, 72vw);
+    width: auto;
+    transform-origin: 50% 100%;
+    animation: chapters-pop 1s var(--ease) backwards;
+  }
+  .hero > :not(.avatar) { position: relative; max-width: min(48ch, 50vw); }
+  .hero > .name { max-width: 5.2em; font-size: clamp(3.2rem, 10.5vw, 11rem); font-weight: 800; line-height: 0.88; letter-spacing: -0.05em; }
+  .tagline { margin-top: clamp(20px, 3vw, 36px); font-size: 1.2em; font-weight: 800; line-height: 1.25; letter-spacing: -0.015em; }
+  .bio { margin-top: 1rem; text-wrap: pretty; }
+  .sub { margin-top: 1rem; }
+
+  /* Each link is a chapter. The one under the pointer opens up. */
+  .links li:nth-child(1) { --field: var(--cyan); }
+  .links li:nth-child(2) { --field: var(--orange); }
+  .links li:nth-child(3) { --field: var(--pink); }
+  .links li:nth-child(4) { --field: var(--ink); color: var(--paper); }
+  .links li:nth-child(5) { --field: var(--cyan); }
+
+  .link-card {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    min-height: clamp(104px, 19svh, 190px);
+    padding: clamp(16px, 2vw, 28px) var(--margin);
+    background: var(--field);
+    font-size: clamp(2.6rem, 7.5vw, 7rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    transition: min-height 520ms var(--ease);
+
+    .icon-smooth { order: 2; width: 0.75em; height: 0.75em; transform-origin: 100% 100%; transition: transform 520ms var(--ease); }
+    &:focus-visible .icon-smooth { transform: scale(1.5); }
+    &:focus-visible { min-height: clamp(150px, 32svh, 320px); }
+  }
+  @media (hover: hover) {
+    .link-card:hover { min-height: clamp(150px, 32svh, 320px); }
+    .link-card:hover .icon-smooth { transform: scale(1.9); }
+    /* A fixed height, so the page below does not move when a row opens */
+    .links ul { height: calc(4 * clamp(104px, 19svh, 190px) + clamp(150px, 32svh, 320px)); display: flex; flex-direction: column; }
+    .links li { flex: 1 1 auto; display: grid; background: var(--field); }
+  }
+
+  .fun-projects {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(48px, 10vh, 120px);
+    min-height: 80svh;
+    padding: clamp(56px, 10vh, 110px) var(--margin) clamp(32px, 6vh, 72px);
+    background: var(--orange);
+  }
+  .section-title { font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; }
+  .project-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0 0.25em;
+    font-size: clamp(3.2rem, 11.5vw, 12rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    .project-icon { font-size: 1em; line-height: 0.95; transform-origin: 30% 90%; transition: transform 520ms var(--ease); }
+    .project-label { text-decoration: underline transparent 0.06em; text-underline-offset: 0.1em; transition: text-decoration-color 200ms ease; }
+    &:hover .project-icon { transform: rotate(-28deg) translateY(-8%); }
+    &:hover .project-label { text-decoration-color: currentColor; }
+  }
+
+  .footer {
+    padding: clamp(28px, 5vh, 56px) var(--margin);
+    background: var(--ink);
+    color: var(--paper);
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .cursor { animation: blink 1s steps(1) infinite; }
+
+  @media (max-width: 760px) {
+    .hero { padding-bottom: 0; justify-content: start; min-height: 0; }
+    .hero > :not(.avatar) { max-width: none; }
+    .avatar { position: static; order: 9; align-self: center; width: min(100vw, 520px); height: auto; margin: -24px calc(-1 * var(--margin)) -3px; }
+  }
+}
+
+@keyframes chapters-pop { from { transform: translateY(100%); } }

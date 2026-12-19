@@ -1,0 +1,146 @@
+/*
+ * Loud Poster — flat fields, the heaviest type, square corners
+ * (magpie: styles/loud-flat-poster). White on blue, ink on red. Never swapped.
+ */
+
+html[data-theme="poster"] {
+  color-scheme: light;
+  --white: #ffffff;
+  --ink: #0a0a0a;
+  --blue: #2436ff;
+  --red: #ff3b1f;
+  --margin: clamp(20px, 3vw, 44px);
+  --ui-font: "Epilogue", "Arial Black", sans-serif;
+  --ui-bg: var(--ink);
+  --ui-text: var(--white);
+  --ui-line: var(--ink);
+  --ui-hover: var(--blue);
+  --ui-radius: 0px;
+  background: var(--ink);
+
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font: 500 clamp(1.1rem, 0.9vw + 0.8rem, 1.35rem)/1.45 var(--ui-font);
+    overflow-x: clip;
+  }
+  ::selection { background: var(--red); color: var(--ink); }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
+
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: 1fr auto auto;
+    column-gap: clamp(12px, 2vw, 28px);
+    min-height: 100svh;
+    padding: 96px var(--margin) var(--margin);
+    background: var(--blue);
+    color: var(--white);
+    overflow: hidden;
+  }
+  .name {
+    grid-column: 1 / -1;
+    align-self: end;
+    max-width: 5em;
+    font-size: min(18.5vw, 40svh);
+    font-weight: 900;
+    line-height: 0.84;
+    letter-spacing: -0.055em;
+    animation: poster-up 800ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  /* The cut-out: overlaps the type, tilted */
+  .avatar {
+    content: url("../assets/photo-studio-red.webp"); /* ink on red, like a 2-color print */
+    position: absolute;
+    z-index: 2;
+    top: 92px;
+    right: calc(var(--margin) + 1vw);
+    width: min(19vw, 29svh);
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 50%;
+    clip-path: polygon(8% 0, 100% 0, 100% 88%, 90% 100%, 0 100%, 0 10%);
+    rotate: 5deg;
+    animation: poster-slap 620ms 260ms cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
+    transition: rotate 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    &:hover { rotate: -4deg; }
+  }
+  .tagline { grid-column: 1 / span 5; grid-row: 2; margin-top: clamp(24px, 4svh, 44px); font-size: clamp(1.35rem, 2vw, 2rem); font-weight: 900; line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
+  .bio { grid-column: 7 / -1; grid-row: 2 / span 2; margin-top: clamp(24px, 4svh, 44px); max-width: 46ch; text-wrap: pretty; }
+  .sub { grid-column: 1 / span 5; grid-row: 3; align-self: end; margin-top: 1rem; }
+
+  /* Full-width rows. Red floods in from the left. */
+  .link-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(14px, 2vw, 26px) var(--margin);
+    border-bottom: 3px solid var(--ink);
+    font-size: clamp(2.7rem, 9.5vw, 8.5rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    background: linear-gradient(var(--red), var(--red)) no-repeat 0 0 / 0% 100%;
+    transition: background-size 420ms cubic-bezier(0.16, 1, 0.3, 1);
+
+    .icon-smooth { order: 2; width: 0.62em; height: 0.62em; transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+    .label { padding-top: 0.12em; transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+    &:hover, &:focus-visible {
+      background-size: 100% 100%;
+      .label { transform: translateX(0.2em); }
+      .icon-smooth { transform: rotate(-8deg) scale(1.2); }
+    }
+  }
+
+  .fun-projects {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: clamp(28px, 5vw, 64px);
+    padding: clamp(48px, 9vw, 130px) var(--margin) clamp(28px, 5vw, 64px);
+    background: var(--red);
+  }
+  .section-title { font-size: clamp(3rem, 11vw, 10rem); font-weight: 900; line-height: 0.84; letter-spacing: -0.055em; max-width: 5em; }
+  .project-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: 72px;
+    padding: 1rem 1.7rem;
+    background: var(--ink);
+    color: var(--white);
+    font-size: clamp(1.25rem, 2vw, 1.8rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    transition: background-color 120ms ease-out;
+    &:hover { background: var(--blue); }
+    .project-label { padding-top: 0.15em; }
+  }
+
+  .footer {
+    padding: clamp(40px, 7vw, 90px) var(--margin) clamp(16px, 3vw, 40px);
+    background: var(--ink);
+    color: var(--white);
+    font-size: clamp(4rem, 21vw, 24rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .cursor { margin-left: -0.2em; color: var(--red); animation: blink 1s steps(1) infinite; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-rows: none; align-content: end; padding-top: 84px; }
+    .avatar { position: relative; grid-column: 1 / -1; justify-self: end; top: auto; right: 2vw; width: 60vw; max-height: 44svh; margin-bottom: 5vw; }
+    .name { position: relative; z-index: 3; font-size: 20vw; }
+    .hero > .tagline, .hero > .bio, .hero > .sub { grid-column: 1 / -1; grid-row: auto; margin-top: 1.1rem; }
+    .hero > .tagline { margin-top: 1.7rem; }
+  }
+}
+
+@keyframes poster-up { from { transform: translateY(60%); } }
+@keyframes poster-slap { from { transform: scale(1.7) rotate(16deg); opacity: 0; } }
