@@ -1,23 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="aurora-night">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nikhil Gnanavel</title>
   <meta name="description" content="Nikhil Gnanavel — Credit Risk Infrastructure · Agentic AI · Life Sciences">
-  <link rel="icon" type="image/png" href="assets/avatar.png">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta name="theme-color" content="#0b0e1a">
-  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="themes/aurora.css">
-  <link rel="stylesheet" href="themes/noir.css">
-  <link rel="stylesheet" href="themes/poster.css">
-  <link rel="stylesheet" href="themes/chapters.css">
-  <link rel="stylesheet" href="themes/nomad.css">
-  <link rel="stylesheet" href="themes/pixel.css">
+  <!-- Must follow styles.css: it writes the link for the picked theme at this spot. -->
+  <script src="theme.js"></script>
+  <noscript>
+    <link rel="stylesheet" href="themes/aurora.css">
+    <style>.picker { display: none; }</style>
+  </noscript>
 </head>
 
 <body>
@@ -26,7 +25,7 @@
   <div class="scanlines" aria-hidden="true"></div>
 
   <div class="floaties" aria-hidden="true">
-    <img class="floaty floaty-img f1" src="assets/avatar.png" alt="" loading="lazy">
+    <img class="floaty floaty-img f1" src="assets/avatar.webp" alt="" loading="lazy">
 
     <div class="floaty floaty-icon f2 c-yellow" title="tennis ball">
       <svg class="icon-smooth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/> <path d="M6 5.3a9 9 0 0 1 0 13.4"/> <path d="M18 5.3a9 9 0 0 0 0 13.4"/></svg>
@@ -156,7 +155,7 @@
 
   <main class="card">
     <header class="hero">
-      <img class="avatar" src="assets/avatar.png" alt="" onerror="this.style.display='none'">
+      <img class="avatar" src="assets/avatar.webp" alt="Portrait of Nikhil Gnanavel" onerror="this.style.display='none'">
       <h1 class="name">Nikhil Gnanavel</h1>
       <p class="tagline">Credit Risk Infrastructure &middot; Agentic AI &middot; Life Sciences</p>
       <p class="bio">Senior Manager at RBC, based in Toronto, building the infrastructure that gets AI into production
