@@ -30,6 +30,7 @@ html[data-theme="chapters"] {
   :focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
 
   .hero {
+    --portrait: min(92svh, 72vw); /* height; the picture is 3:4 */
     position: relative;
     display: flex;
     flex-direction: column;
@@ -43,12 +44,13 @@ html[data-theme="chapters"] {
     position: absolute;
     right: 0;
     bottom: -4px; /* the last rows of the picture are yellow */
-    height: min(92svh, 72vw);
+    height: var(--portrait);
     width: auto;
     transform-origin: 50% 100%;
     animation: chapters-pop 1s var(--ease) backwards;
   }
-  .hero > :not(.avatar) { position: relative; max-width: min(48ch, 50vw); }
+  /* The text ends before the portrait starts. */
+  .hero > :not(.avatar) { position: relative; max-width: min(48ch, 100vw - 0.75 * var(--portrait) - var(--margin) - 12px); }
   .hero > .name { max-width: 5.2em; font-size: clamp(3.2rem, 10.5vw, 11rem); font-weight: 800; line-height: 0.88; letter-spacing: -0.05em; }
   .tagline { margin-top: clamp(20px, 3vw, 36px); font-size: 1.2em; font-weight: 800; line-height: 1.25; letter-spacing: -0.015em; }
   .bio { margin-top: 1rem; text-wrap: pretty; }
