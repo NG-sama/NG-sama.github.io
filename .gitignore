@@ -1,0 +1,9 @@
+# Local tools and scratch space
+.claude/
+.entire/
+.lavish/
+scratch/
+tmp/
+.env*
+.ipynb_checkpoints/
+node_modules/

@@ -1,7 +1,7 @@
 // Theme switching, and the effect that belongs to each theme.
 // theme.js already picked and applied a theme before first paint.
 
-const { themes, pick, apply, loadFont } = window.SiteTheme;
+const { themes, pick, apply, loadFont, loadSheet, ready } = window.SiteTheme;
 const root = document.documentElement;
 const stage = document.getElementById('stage');
 const menu = document.getElementById('theme-menu');
@@ -57,11 +57,10 @@ function markCurrent() {
   for (const b of choices) b.setAttribute('aria-pressed', b.dataset.setTheme === root.dataset.theme);
 }
 
-let busy = false;
+let request = 0;
+let curtain = Promise.resolve(); // the transition that is playing, if any
 
-async function switchTo(name) {
-  if (busy || name === root.dataset.theme) return;
-  busy = true;
+async function transition(name) {
   const swap = () => {
     apply(name);
     markCurrent();
@@ -69,15 +68,29 @@ async function switchTo(name) {
     startEffect();
   };
   try {
-    // Wait for the font, but not for long.
-    await Promise.race([loadFont(name), new Promise((r) => setTimeout(r, 900))]);
     const { playCurtainsTransition } = await import('./lib/curtains.js');
     await playCurtainsTransition(themes[name].curtain, swap);
   } catch {
     if (root.dataset.theme !== name) swap();
-  } finally {
-    busy = false;
   }
+}
+
+// The newest request wins. A request that is replaced while it waits does nothing.
+async function switchTo(name) {
+  const id = ++request;
+  try {
+    // The stylesheet must be ready before data-theme changes. Wait for the font, but not for long.
+    await Promise.all([
+      loadSheet(name),
+      Promise.race([loadFont(name), new Promise((r) => setTimeout(r, 900))]),
+    ]);
+  } catch (e) {
+    console.warn('Theme did not load:', e); // the page keeps the theme it has
+    return;
+  }
+  await curtain;
+  if (id !== request || name === root.dataset.theme) return;
+  curtain = transition(name);
 }
 
 document.getElementById('theme-shuffle').addEventListener('click', () => switchTo(pick()));
@@ -100,4 +113,5 @@ addEventListener('pointermove', (e) => {
 }, { passive: true });
 
 markCurrent();
-startEffect();
+// If the first stylesheet failed, try another theme.
+ready.then(() => { if (!run) startEffect(); }, () => { if (!request) switchTo(pick()); });
