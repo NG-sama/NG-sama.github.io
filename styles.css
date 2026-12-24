@@ -8,7 +8,7 @@
 body { margin: 0; }
 
 /* Zero specificity, so any theme rule wins. */
-:where(html:not([data-theme^="pixel"])) :where(h1, h2, p, ul) { margin: 0; padding: 0; }
+:where(html:not([data-theme^="pixel"])) :where(h1, h2, h3, p, ul) { margin: 0; padding: 0; }
 :where(html:not([data-theme^="pixel"])) :where(ul) { list-style: none; }
 :where(html:not([data-theme^="pixel"])) :where(a) { color: inherit; text-decoration: none; }
 
@@ -26,6 +26,17 @@ html[data-theme^="pixel"] .icon-smooth { display: none; }
 html:not([data-theme^="aurora"], [data-theme^="pixel"]) .floaties { display: none; }
 
 .icon-smooth { width: 24px; height: 24px; flex: none; }
+
+/* Selected work: the parts that all themes share. The look is in each theme sheet. */
+.work-name { overflow-wrap: anywhere; }
+.work-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5em;
+
+  a { padding-block: 0.6em; text-decoration: underline 1px; text-underline-offset: 0.25em; }
+  a:hover { text-decoration-thickness: 2px; }
+}
 
 /* --- Theme picker. Each theme sets the --ui-* values. --- */
 

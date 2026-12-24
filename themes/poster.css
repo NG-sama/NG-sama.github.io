@@ -70,6 +70,21 @@ html[data-theme="poster"] {
   .bio { grid-column: 7 / -1; grid-row: 2 / span 2; margin-top: clamp(24px, 4svh, 44px); max-width: 46ch; text-wrap: pretty; }
   .sub { grid-column: 1 / span 5; grid-row: 3; align-self: end; margin-top: 1rem; }
 
+  .work { padding: clamp(48px, 7vw, 100px) var(--margin) clamp(24px, 4vw, 56px); border-bottom: 3px solid var(--ink); }
+  .work .section-title { max-width: none; font-size: clamp(2.6rem, 7vw, 6.5rem); }
+  .work ul { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 64px); margin-top: clamp(28px, 4vw, 56px); }
+  .work-card { display: flex; flex-direction: column; padding-top: 1.1rem; border-top: 3px solid var(--ink); }
+  .work-name { margin-bottom: 0.7rem; font-size: clamp(1.7rem, 3vw, 2.8rem); font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
+  .work-card > p { max-width: 46ch; text-wrap: pretty; }
+  .work-outcome { margin: 0.8rem 0 1.2rem; }
+  .work-links {
+    gap: 10px;
+    margin-top: auto;
+    a { padding: 0.75em 1.1em 0.6em; background: var(--ink); color: var(--white); font-weight: 900; line-height: 1.2; text-decoration: none; transition: background-color 120ms ease-out; }
+    a:hover { background: var(--blue); }
+    a:focus-visible { outline-color: var(--ink); outline-offset: 3px; }
+  }
+
   /* Full-width rows. Red floods in from the left. */
   .link-card {
     position: relative;
@@ -139,6 +154,7 @@ html[data-theme="poster"] {
     .name { position: relative; z-index: 3; font-size: 20vw; }
     .hero > .tagline, .hero > .bio, .hero > .sub { grid-column: 1 / -1; grid-row: auto; margin-top: 1.1rem; }
     .hero > .tagline { margin-top: 1.7rem; }
+    .work ul { grid-template-columns: 1fr; }
   }
 }
 

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This is a GitHub Pages personal site repository (`NG-sama.github.io`): a single-page landing page that links to the owner's other properties (Substack, LinkedIn, Medium, GitHub, Luma). Plain HTML/CSS/JS, no framework, no build system.
+This is a GitHub Pages personal site repository (`NG-sama.github.io`): a single-page landing page that says what the owner builds, shows 2 selected projects, and links to the owner's other properties (Substack, LinkedIn, Medium, GitHub, Luma). Plain HTML/CSS/JS, no framework, no build system.
 
 Every load shows a random theme. There is no default theme. The 2 pixel themes are never part of the random pick: a visitor must choose them in the theme menu. A choice lasts until the next load.
 
@@ -14,6 +14,7 @@ Every load shows a random theme. There is no default theme. The 2 pixel themes a
 - `theme.js`: the theme list and the random pick. It runs in `<head>`, before first paint, and requests only the stylesheet of the picked theme. `random: false` keeps a theme out of the random pick.
 - `styles.css`: shared base and the theme picker. `themes/<name>.css`: one look each, scoped to `html[data-theme="<name>"]`.
 - `script.js`: theme switching (it loads the next stylesheet before it changes `data-theme`), and the effects for `noir` and `nomad`.
+- `assets/social-card.png`: the 1200x630 link preview. The page does not load it. If the tagline changes, make it again.
 - `lib/`: curtain transition, globe, chrome. `lib/paper-shaders/` is a copy of `@paper-design/shaders` 0.0.78 (Apache-2.0). Do not edit it.
 
 The looks come from the sibling repo `magpie-css-ui` (`styles/` and `modules/`).
