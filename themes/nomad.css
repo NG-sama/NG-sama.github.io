@@ -61,6 +61,13 @@ html[data-theme="nomad"] {
   .bio { margin-top: 0.9rem; max-width: 52ch; text-wrap: pretty; }
   .sub { margin-top: 0.9rem; color: var(--text-dim); font-weight: 600; }
 
+  .work ul { display: grid; gap: 0.5rem; }
+  .work-card { padding: 1rem 1.2rem 0.5rem; background: var(--row); border-radius: 20px; font-size: 1rem; line-height: 1.5; }
+  .work-name { margin-bottom: 0.25rem; font-size: 1.1rem; font-weight: 800; }
+  .work-card > p:first-of-type { color: var(--text-dim); }
+  .work-outcome { margin-top: 0.4rem; }
+  .work-links { font-weight: 800; }
+
   .links { margin-top: 1.9rem; }
   .links ul, .fun-projects ul { display: grid; gap: 0.5rem; }
   .links li:nth-child(1) { --dot: #e08c3f; }

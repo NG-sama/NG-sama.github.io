@@ -105,7 +105,7 @@ for (const b of choices) {
 
 addEventListener('pointermove', (e) => {
   if (e.pointerType !== 'mouse' || !root.dataset.theme.startsWith('aurora')) return;
-  for (const el of document.querySelectorAll('.hero, .link-card, .project-card')) {
+  for (const el of document.querySelectorAll('.hero, .work-card, .link-card, .project-card')) {
     const r = el.getBoundingClientRect();
     el.style.setProperty('--mx', `${e.clientX - r.left}px`);
     el.style.setProperty('--my', `${e.clientY - r.top}px`);

@@ -7,7 +7,7 @@
 html[data-theme="noir"] {
   color-scheme: dark;
   --bg: #1a1d24;
-  --pane: rgb(26 29 36 / 0.72);
+  --pane: rgb(26 29 36 / 0.88);
   --text: #f4f5f7;
   --text-dim: #a5acb8;
   --line: rgb(255 255 255 / 0.12);
@@ -15,8 +15,8 @@ html[data-theme="noir"] {
   --highlight: rgb(255 255 255 / 0.16);
   --accent-soft: #a3abfb;
 
-  &[data-shade="midnight"] { --bg: #0b0d12; --pane: rgb(11 13 18 / 0.7); --text: #eef0f4; --text-dim: #9aa2b1; }
-  &[data-shade="void"] { --bg: #050506; --pane: rgb(5 5 6 / 0.7); --text: #f5f6f8; --text-dim: #9097a5; }
+  &[data-shade="midnight"] { --bg: #0b0d12; --pane: rgb(11 13 18 / 0.86); --text: #eef0f4; --text-dim: #9aa2b1; }
+  &[data-shade="void"] { --bg: #050506; --pane: rgb(5 5 6 / 0.86); --text: #f5f6f8; --text-dim: #9097a5; }
 
   --ui-font: "Inter", system-ui, sans-serif;
   --ui-bg: var(--pane);
@@ -38,6 +38,7 @@ html[data-theme="noir"] {
     overflow-x: clip;
   }
 
+  /* The pane is dense enough for 4.5:1 text when bright chrome passes behind it. */
   :focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 3px; }
 
   .stage {
@@ -86,6 +87,23 @@ html[data-theme="noir"] {
   .tagline { margin-top: 0.7rem; color: var(--accent-soft); font-weight: 500; }
   .bio { margin-top: 1.1rem; text-wrap: pretty; }
   .sub { margin-top: 0.9rem; color: var(--text-dim); font-size: 0.94rem; }
+
+  .work .section-title { color: var(--text); }
+  .work ul { display: grid; gap: 0.6rem; }
+  .work-card {
+    padding: 0.9rem 1rem 0.4rem;
+    /* Nearly solid: bright chrome drifts behind the pane, and this text is small */
+    background: linear-gradient(var(--fill), var(--fill)), color-mix(in srgb, var(--bg) 86%, transparent);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: inset 0 1px 0 var(--highlight);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .work-name { margin-bottom: 0.25rem; font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; }
+  .work-card > p:first-of-type { color: var(--text-dim); }
+  .work-outcome { margin-top: 0.4rem; }
+  .work-links { color: var(--accent-soft); font-weight: 500; }
 
   .links { margin-top: 1.8rem; }
   .links ul { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.6rem; }

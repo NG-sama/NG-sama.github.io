@@ -30,6 +30,7 @@ html[data-theme="chapters"] {
   :focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
 
   .hero {
+    --portrait: min(92svh, 72vw); /* height; the picture is 3:4 */
     position: relative;
     display: flex;
     flex-direction: column;
@@ -43,16 +44,31 @@ html[data-theme="chapters"] {
     position: absolute;
     right: 0;
     bottom: -4px; /* the last rows of the picture are yellow */
-    height: min(92svh, 72vw);
+    height: var(--portrait);
     width: auto;
     transform-origin: 50% 100%;
     animation: chapters-pop 1s var(--ease) backwards;
   }
-  .hero > :not(.avatar) { position: relative; max-width: min(48ch, 50vw); }
+  /* The text ends before the portrait starts. */
+  .hero > :not(.avatar) { position: relative; max-width: min(48ch, 100vw - 0.75 * var(--portrait) - var(--margin) - 12px); }
   .hero > .name { max-width: 5.2em; font-size: clamp(3.2rem, 10.5vw, 11rem); font-weight: 800; line-height: 0.88; letter-spacing: -0.05em; }
   .tagline { margin-top: clamp(20px, 3vw, 36px); font-size: 1.2em; font-weight: 800; line-height: 1.25; letter-spacing: -0.015em; }
   .bio { margin-top: 1rem; text-wrap: pretty; }
   .sub { margin-top: 1rem; }
+
+  .work { padding: clamp(56px, 10vh, 110px) var(--margin) clamp(32px, 6vh, 72px); background: var(--pink); }
+  .work ul { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 5vw, 88px); margin-top: clamp(32px, 6vh, 64px); }
+  .work-card { display: flex; flex-direction: column; }
+  .work-name { margin-bottom: 0.35em; font-size: clamp(2.1rem, 4.4vw, 4.4rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.045em; }
+  .work-card > p { max-width: 46ch; text-wrap: pretty; }
+  .work-outcome { margin: 0.8rem 0 0.6rem; }
+  .work-links {
+    margin-top: auto;
+    font-weight: 800;
+    a { text-decoration-thickness: 2px; }
+    a:hover { text-decoration-thickness: 4px; }
+    a:focus-visible { outline-offset: 3px; }
+  }
 
   /* Each link is a chapter. The one under the pointer opens up. */
   .links li:nth-child(1) { --field: var(--cyan); }
@@ -122,6 +138,7 @@ html[data-theme="chapters"] {
   .cursor { animation: blink 1s steps(1) infinite; }
 
   @media (max-width: 760px) {
+    .work ul { grid-template-columns: 1fr; }
     .hero { padding-bottom: 0; justify-content: start; min-height: 0; }
     .hero > :not(.avatar) { max-width: none; }
     .avatar { position: static; order: 9; align-self: center; width: min(100vw, 520px); height: auto; margin: -24px calc(-1 * var(--margin)) -3px; }
